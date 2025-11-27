@@ -8,21 +8,44 @@ import Stats from '../layouts/Stats.astro';
 
     <Navbar /> 
 
-    <section id="inicio" class="relative pt-48 pb-32 bg-bg-dark text-white">
+    <section id="inicio" class="relative pt-48 pb-32 bg-[#1f1f1f] text-white overflow-hidden">
+        
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1464047736614-af63643285bf?q=80&w=2000&auto=format&fit=crop" 
+                alt="Fondo Institucional" 
+                class="w-full h-full object-cover opacity-20"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#1f1f1f] via-[#1f1f1f]/90 to-[#1f1f1f]/60"></div>
+        </div>
+
         <div class="container mx-auto px-6 relative z-10">
             <div class="max-w-4xl">
-                <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight mb-8">
-                    Solidez y <span class="text-accent">Respaldo</span>.<br>
+                
+                <div class="inline-flex items-center gap-3 mb-6 border-l-4 border-red-700 pl-4">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-[0.2em]">
+                        Trayectoria &bull; Compromiso &bull; Resultados
+                    </span>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight mb-8 text-white drop-shadow-lg">
+                    Solidez y <span class="text-red-600">Respaldo</span>.<br>
                     Defensa integral para su patrimonio.
                 </h1>
                 
-                <p class="text-gray-300 text-xl font-sans font-light max-w-2xl leading-relaxed mb-10">
+                <p class="text-gray-300 text-xl font-sans font-light max-w-2xl leading-relaxed mb-10 drop-shadow-md">
                     Con más de 20 años de trayectoria y un equipo multidisciplinario, abordamos su caso con la estructura legal que requiere.
                 </p>
 
-                <a href="#contacto" class="bg-accent text-white px-10 py-5 rounded-sm font-bold uppercase tracking-widest hover:bg-accent-light hover:text-black transition-all shadow-xl">
-                    Agendar Reunión Privada
-                </a>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contacto" class="bg-red-800 text-white px-10 py-5 rounded-sm font-bold uppercase tracking-widest hover:bg-red-700 hover:shadow-red-900/20 transition-all shadow-xl text-center">
+                        Agendar Reunión
+                    </a>
+                    <a href="#areas" class="border border-gray-600 text-gray-300 px-10 py-5 rounded-sm font-bold uppercase tracking-widest hover:border-white hover:text-white transition-all text-center">
+                        Conocer Áreas
+                    </a>
+                </div>
+
             </div>
         </div>
     </section>
