@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lato", sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  /* PALETA SALA ROMERO (Charcoal & Burgundy) */
+  --color-bg-dark: #1f1f1f; /* Gris carbón profundo */
+  --color-bg-card: #2c2c2c; /* Gris oscuro para tarjetas */
+  
+  --color-accent: #b91c1c; /* Red 700 - Borgoña/Rojo Óxido */
+  --color-accent-light: #fca5a5; /* Rojo muy claro para hover */
+  
+  --color-text-main: #ffffff;
+  --color-text-muted: #d4d4d4;
+}

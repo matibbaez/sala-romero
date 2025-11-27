@@ -1,0 +1,98 @@
+<header class="fixed w-full z-50 font-serif shadow-xl">
+    
+    <div class="bg-red-900 text-red-100 text-[10px] tracking-[0.2em] uppercase py-2 border-b border-red-800 relative z-50">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            
+            <span class="font-bold flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+                Estudio Jurídico Integral
+            </span>
+
+            <div class="hidden md:flex gap-8 opacity-90 font-sans font-medium">
+                <a href="mailto:info@salaromero.com.ar" class="hover:text-white transition-colors">
+                    info@salaromero.com.ar
+                </a>
+                <span class="cursor-default border-l border-red-700 pl-6">
+                    Atención Lunes a Viernes
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bg-[#1a1a1a] backdrop-blur-xl border-b border-white/5 relative z-40">
+        <div class="container mx-auto px-6 h-24 flex justify-between items-center">
+            
+            <a href="#inicio" class="flex flex-col group z-50">
+                <span class="text-xl md:text-2xl tracking-widest font-bold text-white group-hover:text-red-500 transition-colors">
+                    SALA ROMERO <span class="font-light text-gray-400">& ASOC.</span>
+                </span>
+                <span class="text-[9px] uppercase tracking-[0.3em] text-gray-500 group-hover:text-gray-300 transition-colors mt-1">
+                    Abogados • Consultoría
+                </span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-10 text-xs font-bold text-gray-300 uppercase tracking-widest font-sans">
+                <a href="#estudio" class="hover:text-white hover:border-b border-red-600 pb-1 transition-all">El Estudio</a>
+                <a href="#areas" class="hover:text-white hover:border-b border-red-600 pb-1 transition-all">Áreas</a>
+                <a href="#reputacion" class="hover:text-white hover:border-b border-red-600 pb-1 transition-all">Trayectoria</a>
+                
+                <a href="https://wa.me/54911XXXXXXXX" target="_blank" class="bg-red-800 text-white px-6 py-3 rounded-sm text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-red-900 transition-all shadow-lg border border-red-800">
+                    Agendar Cita
+                </a>
+            </div>
+
+            <button id="menu-toggle" class="lg:hidden text-white focus:outline-none w-10 h-10 relative flex flex-col justify-center items-center gap-1.5 group z-50">
+                <span id="line-1" class="w-8 h-0.5 bg-white rounded-full transition-all duration-300 ease-in-out transform origin-center"></span>
+                <span id="line-2" class="w-8 h-0.5 bg-white rounded-full transition-all duration-300 ease-in-out"></span>
+                <span id="line-3" class="w-8 h-0.5 bg-white rounded-full transition-all duration-300 ease-in-out transform origin-center"></span>
+            </button>
+            
+            <div id="mobile-menu" class="absolute top-full left-0 w-full bg-[#1a1a1a] border-t border-white/10 shadow-2xl overflow-hidden transition-all duration-500 ease-in-out max-h-0 opacity-0 z-40">
+                <div class="flex flex-col p-8 space-y-6 text-center font-sans">
+                    <a href="#estudio" class="mobile-link block text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-white py-3 border-b border-white/5">El Estudio</a>
+                    <a href="#areas" class="mobile-link block text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-white py-3 border-b border-white/5">Áreas de Práctica</a>
+                    <a href="#reputacion" class="mobile-link block text-sm font-bold uppercase tracking-widest text-gray-300 hover:text-white py-3 border-b border-white/5">Trayectoria</a>
+                    
+                    <div class="pt-6">
+                        <a href="https://wa.me/54911XXXXXXXX" class="block w-full bg-red-800 text-white px-6 py-4 text-xs font-bold uppercase tracking-widest hover:bg-red-700 transition-colors shadow-lg">
+                            WhatsApp Directo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<script>
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const line1 = document.getElementById('line-1');
+    const line2 = document.getElementById('line-2');
+    const line3 = document.getElementById('line-3');
+    const links = document.querySelectorAll('.mobile-link');
+
+    let isOpen = false;
+
+    function toggleMenu() {
+        if (!menu || !line1 || !line2 || !line3) return;
+
+        isOpen = !isOpen;
+        if (isOpen) {
+            menu.classList.remove('max-h-0', 'opacity-0');
+            menu.classList.add('max-h-screen', 'opacity-100');
+            line1.classList.add('rotate-45', 'translate-y-[8px]');
+            line2.classList.add('opacity-0', 'translate-x-2');
+            line3.classList.add('-rotate-45', '-translate-y-[8px]');
+        } else {
+            menu.classList.add('max-h-0', 'opacity-0');
+            menu.classList.remove('max-h-screen', 'opacity-100');
+            line1.classList.remove('rotate-45', 'translate-y-[8px]');
+            line2.classList.remove('opacity-0', 'translate-x-2');
+            line3.classList.remove('-rotate-45', '-translate-y-[8px]');
+        }
+    }
+
+    if (btn) btn.addEventListener('click', toggleMenu);
+    links.forEach(link => link.addEventListener('click', () => isOpen && toggleMenu()));
+</script>

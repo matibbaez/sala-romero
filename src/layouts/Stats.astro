@@ -1,0 +1,83 @@
+<section id="reputacion" class="py-20 bg-neutral-100 border-y border-gray-200 relative overflow-hidden">
+    <div class="container mx-auto px-6 relative z-10">
+        
+        <div class="text-center mb-12">
+            <h3 class="text-red-800 font-bold tracking-widest text-xs uppercase mb-2">Nuestra Trayectoria</h3>
+            <h2 class="text-3xl font-serif text-neutral-900">Respaldo comprobable.</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center divide-x divide-gray-300/50">
+            
+            <div class="group">
+                <span class="block text-5xl font-serif font-bold text-neutral-900 mb-2">
+                    <span class="counter" data-target="67">0</span>
+                </span>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.2em]">Clientes Satisfechos</p>
+            </div>
+
+            <div>
+                <span class="flex justify-center text-5xl font-serif font-bold text-neutral-900 mb-2">
+                    <span class="counter" data-target="4.9">0</span>
+                    <span class="text-2xl text-red-700 self-start mt-2">★</span>
+                </span>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.2em]">Calificación Google</p>
+            </div>
+
+            <div>
+                <span class="block text-5xl font-serif font-bold text-neutral-900 mb-2">
+                    +<span class="counter" data-target="20">0</span>
+                </span>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.2em]">Años de Experiencia</p>
+            </div>
+
+            <div>
+                <span class="block text-5xl font-serif font-bold text-neutral-900 mb-2">
+                    100%
+                </span>
+                <p class="text-gray-500 text-[10px] font-bold uppercase tracking-[0.2em]">Compromiso</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    function initStats() {
+        const section = document.getElementById('reputacion');
+        const counters = document.querySelectorAll('.counter');
+        let started = false;
+
+        const startCounting = () => {
+            if (started) return;
+            started = true;
+
+            counters.forEach((c) => {
+                const counter = c; 
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000; 
+                const increment = target / (duration / 16); 
+                let current = 0;
+
+                const update = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Number.isInteger(target) 
+                            ? Math.ceil(current).toString() 
+                            : current.toFixed(1);
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target.toString();
+                    }
+                };
+                update();
+            });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) startCounting(); });
+        }, { threshold: 0.5 });
+
+        if (section) observer.observe(section);
+    }
+    document.addEventListener('DOMContentLoaded', initStats);
+</script>
